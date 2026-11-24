@@ -32,16 +32,17 @@ def main(argv=None):
     p.add_argument("--lam", type=float)
     p.add_argument("--runs")
     p.add_argument("--pairs")
+    p.add_argument("--extra", default="", help="extra train.py arguments, e.g. --grad-ckpt")
     a = p.parse_args(argv)
     if a.mode == "inner":
         for lam in LAMBDAS:
             for k in range(5):
-                print(f"runs_inner/{a.name}_lam{lam}/fold{k}_seed0 --backbone {a.backbone} --task joint --lam {lam} --fold {k} --seed 0 --inner")
+                print(f"runs_inner/{a.name}_lam{lam}/fold{k}_seed0 --backbone {a.backbone} --task joint --lam {lam} --fold {k} --seed 0 --inner {a.extra}".rstrip())
     elif a.mode == "final":
         for task in ("joint", "sim", "stance"):
             for s in range(3):
                 for k in range(5):
-                    print(f"runs/{a.name}_{task}/fold{k}_seed{s} --backbone {a.backbone} --task {task} --lam {a.lam} --fold {k} --seed {s}")
+                    print(f"runs/{a.name}_{task}/fold{k}_seed{s} --backbone {a.backbone} --task {task} --lam {a.lam} --fold {k} --seed {s} {a.extra}".rstrip())
     elif a.mode == "deberta":
         for s in range(3):
             for k in range(5):

@@ -47,13 +47,17 @@ def text(a, b):
 
 
 class RelationModel(nn.Module):
-    def __init__(self, backbone, r, task, dtype, encoder=False):
+    def __init__(self, backbone, r, task, dtype, encoder=False, ckpt=False):
         super().__init__()
         self.encoder = encoder
         if encoder:
             # Baseline B2: a cross-encoder (DeBERTa-v3-large) fully fine-tuned, first-token pooling.
             from transformers import AutoModel
-            self.lm = AutoModel.from_pretrained(backbone)
+            # float32: the checkpoint is stored in float16, and full fine-tuning in float16 diverges
+            try:
+                self.lm = AutoModel.from_pretrained(backbone, dtype=torch.float32)
+            except TypeError:  # older transformers
+                self.lm = AutoModel.from_pretrained(backbone, torch_dtype=torch.float32)
             hidden = self.lm.config.hidden_size
             self.task = task
             self.sim = nn.Linear(hidden, 1)
@@ -65,6 +69,9 @@ class RelationModel(nn.Module):
             lm = AutoModelForCausalLM.from_pretrained(backbone, dtype=dtype)
         except TypeError:  # older transformers
             lm = AutoModelForCausalLM.from_pretrained(backbone, torch_dtype=dtype)
+        if ckpt:  # recompute activations in the backward pass (same results, less memory)
+            lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            lm.enable_input_require_grads()
         names = [n for n, _ in lm.named_modules()]
         # LoRA on the attention and MLP projections of the language model only (Gemma 4 E4B
         # also has vision and audio towers, which text input never reaches).
@@ -81,7 +88,12 @@ class RelationModel(nn.Module):
         if self.encoder:
             pooled = self.lm(input_ids=ids, attention_mask=mask).last_hidden_state[:, 0].float()
             return torch.sigmoid(self.sim(pooled)).squeeze(-1), self.stance(pooled)
-        out = self.lm(input_ids=ids, attention_mask=mask, output_hidden_states=True)
+        # logits_to_keep=1: the language-model head runs on one position only (the heads read
+        # the hidden states; a 262k-word vocabulary on every token does not fit a 24 GB GPU).
+        try:
+            out = self.lm(input_ids=ids, attention_mask=mask, output_hidden_states=True, logits_to_keep=1)
+        except TypeError:  # older transformers
+            out = self.lm(input_ids=ids, attention_mask=mask, output_hidden_states=True)
         h = out.hidden_states[-1]
         last = mask.sum(1) - 1  # right padding: index of the last real token
         pooled = h[torch.arange(h.size(0), device=h.device), last].float()
@@ -115,6 +127,7 @@ def main(argv=None):
     p.add_argument("--lr", type=float, default=2e-4)
     p.add_argument("--bs", type=int, default=16)
     p.add_argument("--r", type=int, default=16)
+    p.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing (memory only)")
     p.add_argument("--encoder", action="store_true", help="baseline B2: full fine-tuning of an encoder")
     p.add_argument("--max-train", type=int, default=0, help="smoke test: use only this many training pairs")
     p.add_argument("--out", required=True)
@@ -135,7 +148,7 @@ def main(argv=None):
     tok.padding_side = "right"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = RelationModel(a.backbone, a.r, a.task, dtype, a.encoder).to(device)
+    model = RelationModel(a.backbone, a.r, a.task, dtype, a.encoder, a.grad_ckpt).to(device)
     counts = train.majority_label.value_counts().reindex(LABELS).fillna(0).values
     weights = torch.tensor(np.minimum(20.0, counts.max() / np.maximum(counts, 1)), dtype=torch.float32, device=device)
     params = [q for q in model.parameters() if q.requires_grad]
