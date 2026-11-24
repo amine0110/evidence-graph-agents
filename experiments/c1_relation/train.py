@@ -61,7 +61,10 @@ class RelationModel(nn.Module):
             return
         from peft import LoraConfig, get_peft_model
         from transformers import AutoModelForCausalLM
-        lm = AutoModelForCausalLM.from_pretrained(backbone, torch_dtype=dtype)
+        try:
+            lm = AutoModelForCausalLM.from_pretrained(backbone, dtype=dtype)
+        except TypeError:  # older transformers
+            lm = AutoModelForCausalLM.from_pretrained(backbone, torch_dtype=dtype)
         names = [n for n, _ in lm.named_modules()]
         # LoRA on the attention and MLP projections of the language model only (Gemma 4 E4B
         # also has vision and audio towers, which text input never reaches).
