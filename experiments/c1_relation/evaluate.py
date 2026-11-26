@@ -60,15 +60,12 @@ def main(argv=None):
     p.add_argument("--runs", required=True, help="folder with one subfolder per configuration")
     p.add_argument("--baselines", required=True, help="disstance_v2/preds of the zero-shot evaluation")
     p.add_argument("--out", required=True)
+    p.add_argument("--subset", default=None, help="CSV with pair_key: score only these pairs (e.g. frozen/unanimous.csv)")
     a = p.parse_args(argv)
     pairs = pd.read_csv(a.pairs).set_index("pair_key")
     keys = pairs.index.tolist()
     ys, yc = pairs.mean_similarity.values, pairs.majority_label.values
     groups = pairs.main_unique_id.values
-    uniq = np.unique(groups)
-    members = {g: np.where(groups == g)[0] for g in uniq}
-    rng = np.random.default_rng(SEED)
-    samples = [np.concatenate([members[g] for g in rng.choice(uniq, len(uniq))]) for _ in range(B)]
 
     systems = {}  # name -> list over seeds of (sim array or None, stance array or None)
     base = Path(a.baselines)
@@ -85,6 +82,16 @@ def main(argv=None):
                 cfg = json.loads(next(folder.glob("fold*/run.json")).read_text())
                 systems[folder.name] = [(d.similarity.values if cfg["task"] != "stance" else None,
                                          d.stance.values if cfg["task"] != "sim" else None) for d in runs.values()]
+
+    if a.subset:  # predictions are loaded for all pairs, then restricted
+        keep = pairs.index.isin(set(pd.read_csv(a.subset).pair_key))
+        ys, yc, groups = ys[keep], yc[keep], groups[keep]
+        systems = {n: [(None if s is None else s[keep], None if c is None else c[keep]) for s, c in r]
+                   for n, r in systems.items()}
+    uniq = np.unique(groups)
+    members = {g: np.where(groups == g)[0] for g in uniq}
+    rng = np.random.default_rng(SEED)
+    samples = [np.concatenate([members[g] for g in rng.choice(uniq, len(uniq))]) for _ in range(B)]
 
     def metrics(runs, idx=None):
         rows = []
@@ -133,7 +140,7 @@ def main(argv=None):
                 tests[joint]["H1c against"], tests[joint]["H1c undetermined"] = ga, gu
                 # gain: CI above 0 on one class; no loss: the other class's CI is not entirely below 0
                 tests[joint]["H1c pass"] = bool((ga["ci"][0] > 0 and gu["ci"][1] >= 0) or (gu["ci"][0] > 0 and ga["ci"][1] >= 0))
-    out = {"pairs": len(keys), "bootstrap": {"seed": SEED, "resamples": B, "unit": "anchor"},
+    out = {"pairs": len(ys), "subset": a.subset, "bootstrap": {"seed": SEED, "resamples": B, "unit": "anchor"},
            "systems": table, "tests": tests}
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
     print(pd.DataFrame(table).T[[c for c in ["seeds", "pearson", "spearman", "mae", "accuracy", "macro_f1", "f1_against",

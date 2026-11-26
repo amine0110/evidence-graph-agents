@@ -1,0 +1,706 @@
+{
+ "pairs": 4037,
+ "bootstrap": {
+  "seed": 2026,
+  "resamples": 2000,
+  "unit": "anchor"
+ },
+ "systems": {
+  "Gemma 4 12B zero-shot": {
+   "seeds": 1,
+   "accuracy": 0.9036,
+   "macro_f1": 0.8063,
+   "kappa": 0.7906,
+   "f1_supporting": 0.6384,
+   "f1_against": 0.8636,
+   "f1_undetermined": 0.7485,
+   "f1_not_related": 0.9746,
+   "accuracy_ci": [
+    0.8951,
+    0.9123
+   ],
+   "macro_f1_ci": [
+    0.786,
+    0.8257
+   ],
+   "kappa_ci": [
+    0.7719,
+    0.81
+   ],
+   "f1_supporting_ci": [
+    0.588,
+    0.6875
+   ],
+   "f1_against_ci": [
+    0.8169,
+    0.9084
+   ],
+   "f1_undetermined_ci": [
+    0.7218,
+    0.7744
+   ],
+   "f1_not_related_ci": [
+    0.9702,
+    0.9786
+   ]
+  },
+  "Gemma 4 E4B zero-shot": {
+   "seeds": 1,
+   "accuracy": 0.8202,
+   "macro_f1": 0.6551,
+   "kappa": 0.6283,
+   "f1_supporting": 0.4609,
+   "f1_against": 0.7698,
+   "f1_undetermined": 0.4217,
+   "f1_not_related": 0.9682,
+   "accuracy_ci": [
+    0.81,
+    0.8303
+   ],
+   "macro_f1_ci": [
+    0.6336,
+    0.6758
+   ],
+   "kappa_ci": [
+    0.6076,
+    0.6483
+   ],
+   "f1_supporting_ci": [
+    0.4151,
+    0.5047
+   ],
+   "f1_against_ci": [
+    0.7148,
+    0.8235
+   ],
+   "f1_undetermined_ci": [
+    0.3825,
+    0.4585
+   ],
+   "f1_not_related_ci": [
+    0.9632,
+    0.973
+   ]
+  },
+  "Qwen3-Embedding-8B cosine": {
+   "seeds": 1,
+   "pearson": 0.9336,
+   "spearman": 0.6654,
+   "mae": 0.1277,
+   "pearson_ci": [
+    0.9291,
+    0.9375
+   ],
+   "spearman_ci": [
+    0.6479,
+    0.6823
+   ],
+   "mae_ci": [
+    0.1251,
+    0.1301
+   ]
+  },
+  "deberta_v3_large_joint": {
+   "seeds": 3,
+   "pearson": 0.9568,
+   "spearman": 0.7113,
+   "mae": 0.0565,
+   "accuracy": 0.9203,
+   "macro_f1": 0.8448,
+   "kappa": 0.8271,
+   "f1_supporting": 0.6716,
+   "f1_against": 0.9291,
+   "f1_undetermined": 0.8028,
+   "f1_not_related": 0.9759,
+   "pearson_range": [
+    0.9565,
+    0.9573
+   ],
+   "spearman_range": [
+    0.7064,
+    0.7138
+   ],
+   "mae_range": [
+    0.0558,
+    0.0577
+   ],
+   "accuracy_range": [
+    0.9197,
+    0.9207
+   ],
+   "macro_f1_range": [
+    0.8415,
+    0.8491
+   ],
+   "kappa_range": [
+    0.826,
+    0.8278
+   ],
+   "f1_supporting_range": [
+    0.6602,
+    0.6893
+   ],
+   "f1_against_range": [
+    0.9265,
+    0.9304
+   ],
+   "f1_undetermined_range": [
+    0.8023,
+    0.803
+   ],
+   "f1_not_related_range": [
+    0.9747,
+    0.9768
+   ],
+   "pearson_ci": [
+    0.9521,
+    0.9609
+   ],
+   "spearman_ci": [
+    0.6972,
+    0.7248
+   ],
+   "mae_ci": [
+    0.0548,
+    0.0583
+   ],
+   "accuracy_ci": [
+    0.9124,
+    0.9282
+   ],
+   "macro_f1_ci": [
+    0.8268,
+    0.8617
+   ],
+   "kappa_ci": [
+    0.8097,
+    0.844
+   ],
+   "f1_supporting_ci": [
+    0.6213,
+    0.7201
+   ],
+   "f1_against_ci": [
+    0.8942,
+    0.9577
+   ],
+   "f1_undetermined_ci": [
+    0.7798,
+    0.8247
+   ],
+   "f1_not_related_ci": [
+    0.9719,
+    0.9797
+   ]
+  },
+  "gemma4e4b_joint": {
+   "seeds": 3,
+   "pearson": 0.9427,
+   "spearman": 0.7209,
+   "mae": 0.0606,
+   "accuracy": 0.9169,
+   "macro_f1": 0.8267,
+   "kappa": 0.8189,
+   "f1_supporting": 0.6027,
+   "f1_against": 0.9259,
+   "f1_undetermined": 0.802,
+   "f1_not_related": 0.976,
+   "pearson_range": [
+    0.9388,
+    0.9479
+   ],
+   "spearman_range": [
+    0.7112,
+    0.7331
+   ],
+   "mae_range": [
+    0.0578,
+    0.0628
+   ],
+   "accuracy_range": [
+    0.9145,
+    0.92
+   ],
+   "macro_f1_range": [
+    0.8222,
+    0.8337
+   ],
+   "kappa_range": [
+    0.8138,
+    0.8249
+   ],
+   "f1_supporting_range": [
+    0.588,
+    0.6281
+   ],
+   "f1_against_range": [
+    0.9225,
+    0.9294
+   ],
+   "f1_undetermined_range": [
+    0.7959,
+    0.8074
+   ],
+   "f1_not_related_range": [
+    0.9753,
+    0.9767
+   ],
+   "pearson_ci": [
+    0.938,
+    0.9469
+   ],
+   "spearman_ci": [
+    0.708,
+    0.7328
+   ],
+   "mae_ci": [
+    0.059,
+    0.0623
+   ],
+   "accuracy_ci": [
+    0.9097,
+    0.9243
+   ],
+   "macro_f1_ci": [
+    0.8076,
+    0.8453
+   ],
+   "kappa_ci": [
+    0.8021,
+    0.8354
+   ],
+   "f1_supporting_ci": [
+    0.5472,
+    0.6552
+   ],
+   "f1_against_ci": [
+    0.892,
+    0.9545
+   ],
+   "f1_undetermined_ci": [
+    0.7807,
+    0.8226
+   ],
+   "f1_not_related_ci": [
+    0.9723,
+    0.9796
+   ]
+  },
+  "gemma4e4b_sim": {
+   "seeds": 3,
+   "pearson": 0.9118,
+   "spearman": 0.7458,
+   "mae": 0.0571,
+   "pearson_range": [
+    0.799,
+    0.9704
+   ],
+   "spearman_range": [
+    0.5422,
+    0.8479
+   ],
+   "mae_range": [
+    0.0435,
+    0.0821
+   ],
+   "pearson_ci": [
+    0.9028,
+    0.9203
+   ],
+   "spearman_ci": [
+    0.7282,
+    0.7627
+   ],
+   "mae_ci": [
+    0.0549,
+    0.0592
+   ]
+  },
+  "gemma4e4b_stance": {
+   "seeds": 3,
+   "accuracy": 0.9175,
+   "macro_f1": 0.8295,
+   "kappa": 0.8196,
+   "f1_supporting": 0.6148,
+   "f1_against": 0.9252,
+   "f1_undetermined": 0.8021,
+   "f1_not_related": 0.9758,
+   "accuracy_range": [
+    0.916,
+    0.9192
+   ],
+   "macro_f1_range": [
+    0.829,
+    0.8301
+   ],
+   "kappa_range": [
+    0.8154,
+    0.8238
+   ],
+   "f1_supporting_range": [
+    0.6096,
+    0.6183
+   ],
+   "f1_against_range": [
+    0.9213,
+    0.9288
+   ],
+   "f1_undetermined_range": [
+    0.7975,
+    0.8076
+   ],
+   "f1_not_related_range": [
+    0.9741,
+    0.9775
+   ],
+   "accuracy_ci": [
+    0.9104,
+    0.9247
+   ],
+   "macro_f1_ci": [
+    0.8105,
+    0.8471
+   ],
+   "kappa_ci": [
+    0.8031,
+    0.8354
+   ],
+   "f1_supporting_ci": [
+    0.5597,
+    0.6633
+   ],
+   "f1_against_ci": [
+    0.892,
+    0.9532
+   ],
+   "f1_undetermined_ci": [
+    0.7812,
+    0.8224
+   ],
+   "f1_not_related_ci": [
+    0.9721,
+    0.9793
+   ]
+  },
+  "qwen3_4b_joint": {
+   "seeds": 3,
+   "pearson": 0.9562,
+   "spearman": 0.7733,
+   "mae": 0.0532,
+   "accuracy": 0.9257,
+   "macro_f1": 0.851,
+   "kappa": 0.8383,
+   "f1_supporting": 0.6784,
+   "f1_against": 0.9271,
+   "f1_undetermined": 0.8224,
+   "f1_not_related": 0.9764,
+   "pearson_range": [
+    0.9533,
+    0.9582
+   ],
+   "spearman_range": [
+    0.7478,
+    0.8077
+   ],
+   "mae_range": [
+    0.0521,
+    0.0547
+   ],
+   "accuracy_range": [
+    0.9247,
+    0.9264
+   ],
+   "macro_f1_range": [
+    0.8495,
+    0.8532
+   ],
+   "kappa_range": [
+    0.8361,
+    0.8404
+   ],
+   "f1_supporting_range": [
+    0.6724,
+    0.6831
+   ],
+   "f1_against_range": [
+    0.9259,
+    0.9294
+   ],
+   "f1_undetermined_range": [
+    0.8209,
+    0.8232
+   ],
+   "f1_not_related_range": [
+    0.9752,
+    0.9772
+   ],
+   "pearson_ci": [
+    0.9524,
+    0.9596
+   ],
+   "spearman_ci": [
+    0.7607,
+    0.7855
+   ],
+   "mae_ci": [
+    0.0517,
+    0.0549
+   ],
+   "accuracy_ci": [
+    0.9181,
+    0.933
+   ],
+   "macro_f1_ci": [
+    0.833,
+    0.8678
+   ],
+   "kappa_ci": [
+    0.8212,
+    0.8548
+   ],
+   "f1_supporting_ci": [
+    0.6278,
+    0.7254
+   ],
+   "f1_against_ci": [
+    0.8924,
+    0.9553
+   ],
+   "f1_undetermined_ci": [
+    0.8012,
+    0.8419
+   ],
+   "f1_not_related_ci": [
+    0.9725,
+    0.9801
+   ]
+  },
+  "qwen3_4b_sim": {
+   "seeds": 3,
+   "pearson": 0.945,
+   "spearman": 0.8334,
+   "mae": 0.0515,
+   "pearson_range": [
+    0.8966,
+    0.9697
+   ],
+   "spearman_range": [
+    0.7817,
+    0.8615
+   ],
+   "mae_range": [
+    0.0427,
+    0.0681
+   ],
+   "pearson_ci": [
+    0.939,
+    0.9501
+   ],
+   "spearman_ci": [
+    0.8188,
+    0.8467
+   ],
+   "mae_ci": [
+    0.0496,
+    0.0535
+   ]
+  },
+  "qwen3_4b_stance": {
+   "seeds": 3,
+   "accuracy": 0.9249,
+   "macro_f1": 0.8441,
+   "kappa": 0.8359,
+   "f1_supporting": 0.6579,
+   "f1_against": 0.9206,
+   "f1_undetermined": 0.8208,
+   "f1_not_related": 0.977,
+   "accuracy_range": [
+    0.9222,
+    0.9287
+   ],
+   "macro_f1_range": [
+    0.8408,
+    0.847
+   ],
+   "kappa_range": [
+    0.8304,
+    0.8445
+   ],
+   "f1_supporting_range": [
+    0.6481,
+    0.6681
+   ],
+   "f1_against_range": [
+    0.9179,
+    0.9259
+   ],
+   "f1_undetermined_range": [
+    0.8128,
+    0.8342
+   ],
+   "f1_not_related_range": [
+    0.9763,
+    0.9783
+   ],
+   "accuracy_ci": [
+    0.9175,
+    0.9321
+   ],
+   "macro_f1_ci": [
+    0.8248,
+    0.8619
+   ],
+   "kappa_ci": [
+    0.8194,
+    0.8526
+   ],
+   "f1_supporting_ci": [
+    0.6036,
+    0.7092
+   ],
+   "f1_against_ci": [
+    0.8855,
+    0.9508
+   ],
+   "f1_undetermined_ci": [
+    0.7992,
+    0.8405
+   ],
+   "f1_not_related_ci": [
+    0.9732,
+    0.9805
+   ]
+  }
+ },
+ "tests": {
+  "deberta_v3_large_joint": {
+   "H1a vs Gemma 12B macro F1": {
+    "diff": 0.0385,
+    "ci": [
+     0.0162,
+     0.0607
+    ]
+   },
+   "H1a pass": true,
+   "H1b pearson": 0.9568,
+   "H1b pass": true,
+   "vs Qwen3-Embedding-8B pearson": {
+    "diff": 0.0232,
+    "ci": [
+     0.019,
+     0.0273
+    ]
+   }
+  },
+  "gemma4e4b_joint": {
+   "H1a vs Gemma 12B macro F1": {
+    "diff": 0.0204,
+    "ci": [
+     -0.0035,
+     0.0438
+    ]
+   },
+   "H1a pass": true,
+   "H1b pearson": 0.9427,
+   "H1b pass": true,
+   "vs Qwen3-Embedding-8B pearson": {
+    "diff": 0.0091,
+    "ci": [
+     0.0049,
+     0.0133
+    ]
+   },
+   "H1c against": {
+    "diff": 0.0007,
+    "ci": [
+     -0.0094,
+     0.0108
+    ]
+   },
+   "H1c undetermined": {
+    "diff": -0.0001,
+    "ci": [
+     -0.0099,
+     0.0092
+    ]
+   },
+   "H1c pass": false
+  },
+  "gemma4e4b_sim": {
+   "H1b pearson": 0.9118,
+   "H1b pass": true,
+   "vs Qwen3-Embedding-8B pearson": {
+    "diff": -0.0218,
+    "ci": [
+     -0.0314,
+     -0.0126
+    ]
+   }
+  },
+  "gemma4e4b_stance": {
+   "H1a vs Gemma 12B macro F1": {
+    "diff": 0.0232,
+    "ci": [
+     0.0002,
+     0.046
+    ]
+   },
+   "H1a pass": true
+  },
+  "qwen3_4b_joint": {
+   "H1a vs Gemma 12B macro F1": {
+    "diff": 0.0447,
+    "ci": [
+     0.0233,
+     0.0659
+    ]
+   },
+   "H1a pass": true,
+   "H1b pearson": 0.9562,
+   "H1b pass": true,
+   "vs Qwen3-Embedding-8B pearson": {
+    "diff": 0.0226,
+    "ci": [
+     0.0192,
+     0.0264
+    ]
+   },
+   "H1c against": {
+    "diff": 0.0065,
+    "ci": [
+     -0.0035,
+     0.0177
+    ]
+   },
+   "H1c undetermined": {
+    "diff": 0.0016,
+    "ci": [
+     -0.0066,
+     0.0103
+    ]
+   },
+   "H1c pass": false
+  },
+  "qwen3_4b_sim": {
+   "H1b pearson": 0.945,
+   "H1b pass": true,
+   "vs Qwen3-Embedding-8B pearson": {
+    "diff": 0.0114,
+    "ci": [
+     0.0055,
+     0.0171
+    ]
+   }
+  },
+  "qwen3_4b_stance": {
+   "H1a vs Gemma 12B macro F1": {
+    "diff": 0.0378,
+    "ci": [
+     0.0159,
+     0.06
+    ]
+   },
+   "H1a pass": true
+  }
+ }
+}

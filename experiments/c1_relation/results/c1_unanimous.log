@@ -1,0 +1,215 @@
+                              seeds pearson spearman     mae accuracy macro_f1 f1_against f1_undetermined
+Gemma 4 12B zero-shot             1     NaN      NaN     NaN   0.9693   0.8178     0.9091          0.8023
+Gemma 4 E4B zero-shot             1     NaN      NaN     NaN   0.9317   0.6149     0.7317          0.4599
+Qwen3-Embedding-8B cosine         1  0.8832   0.2718  0.1388      NaN      NaN        NaN             NaN
+deberta_v3_large_fnc1             3     NaN      NaN     NaN   0.9323   0.5858     0.5305          0.5637
+deberta_v3_large_joint            3  0.9424   0.3735  0.0443   0.9824   0.8798     0.9697          0.8953
+gemma4e4b_joint                   3  0.9297   0.4111  0.0453   0.9849   0.8987     0.9388          0.9122
+gemma4e4b_sim                     3  0.9104   0.6177  0.0396      NaN      NaN        NaN             NaN
+gemma4e4b_stance                  3     NaN      NaN     NaN    0.985   0.8999      0.928          0.9172
+nli_deberta_v3_large_zeroshot     1     NaN      NaN     NaN   0.7689    0.393      0.059           0.543
+qwen3_4b_cascade                  3     NaN      NaN     NaN   0.9869   0.9161     0.9375          0.9218
+qwen3_4b_joint                    3  0.9444   0.5293  0.0409    0.986   0.9177     0.9482          0.9182
+qwen3_4b_joint_notsupp            3  0.9353   0.5074  0.0424     0.98   0.6517        0.0          0.9078
+qwen3_4b_joint_soft               3  0.9468   0.5411  0.0403   0.9801   0.8738     0.9405          0.8829
+qwen3_4b_sim                      3  0.9266   0.6939  0.0389      NaN      NaN        NaN             NaN
+qwen3_4b_stance                   3     NaN      NaN     NaN   0.9868   0.9153     0.9375          0.9225
+{
+ "deberta_v3_large_fnc1": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": -0.232,
+   "ci": [
+    -0.2909,
+    -0.1761
+   ]
+  },
+  "H1a pass": false
+ },
+ "deberta_v3_large_joint": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.062,
+   "ci": [
+    0.0247,
+    0.1052
+   ]
+  },
+  "H1a pass": true,
+  "H1b pearson": 0.9424,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0592,
+   "ci": [
+    0.0486,
+    0.0712
+   ]
+  }
+ },
+ "gemma4e4b_joint": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.0809,
+   "ci": [
+    0.0358,
+    0.1284
+   ]
+  },
+  "H1a pass": true,
+  "H1b pearson": 0.9297,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0465,
+   "ci": [
+    0.037,
+    0.057
+   ]
+  },
+  "H1c against": {
+   "diff": 0.0108,
+   "ci": [
+    0.0,
+    0.0371
+   ]
+  },
+  "H1c undetermined": {
+   "diff": -0.005,
+   "ci": [
+    -0.0212,
+    0.0113
+   ]
+  },
+  "H1c pass": false
+ },
+ "gemma4e4b_sim": {
+  "H1b pearson": 0.9104,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0272,
+   "ci": [
+    0.0082,
+    0.0452
+   ]
+  }
+ },
+ "gemma4e4b_stance": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.0821,
+   "ci": [
+    0.0316,
+    0.1352
+   ]
+  },
+  "H1a pass": true
+ },
+ "nli_deberta_v3_large_zeroshot": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": -0.4248,
+   "ci": [
+    -0.4819,
+    -0.3573
+   ]
+  },
+  "H1a pass": false
+ },
+ "qwen3_4b_cascade": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.0983,
+   "ci": [
+    0.0531,
+    0.146
+   ]
+  },
+  "H1a pass": true
+ },
+ "qwen3_4b_joint": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.0999,
+   "ci": [
+    0.0585,
+    0.1467
+   ]
+  },
+  "H1a pass": true,
+  "H1b pearson": 0.9444,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0612,
+   "ci": [
+    0.0521,
+    0.0717
+   ]
+  },
+  "H1c against": {
+   "diff": 0.0107,
+   "ci": [
+    0.0,
+    0.0371
+   ]
+  },
+  "H1c undetermined": {
+   "diff": -0.0043,
+   "ci": [
+    -0.0174,
+    0.0087
+   ]
+  },
+  "H1c pass": false
+ },
+ "qwen3_4b_joint_notsupp": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": -0.1661,
+   "ci": [
+    -0.2088,
+    -0.1181
+   ]
+  },
+  "H1a pass": false,
+  "H1b pearson": 0.9353,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0521,
+   "ci": [
+    0.0421,
+    0.0634
+   ]
+  }
+ },
+ "qwen3_4b_joint_soft": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.056,
+   "ci": [
+    0.0153,
+    0.0995
+   ]
+  },
+  "H1a pass": true,
+  "H1b pearson": 0.9468,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0636,
+   "ci": [
+    0.0546,
+    0.0741
+   ]
+  }
+ },
+ "qwen3_4b_sim": {
+  "H1b pearson": 0.9266,
+  "H1b pass": true,
+  "vs Qwen3-Embedding-8B pearson": {
+   "diff": 0.0434,
+   "ci": [
+    0.0317,
+    0.0557
+   ]
+  }
+ },
+ "qwen3_4b_stance": {
+  "H1a vs Gemma 12B macro F1": {
+   "diff": 0.0975,
+   "ci": [
+    0.0521,
+    0.1453
+   ]
+  },
+  "H1a pass": true
+ }
+}
