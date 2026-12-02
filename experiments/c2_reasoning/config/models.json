@@ -1,0 +1,69 @@
+{
+ "qwen25-7b": {
+  "name": "Qwen2.5-7B-Instruct",
+  "gguf": "qwen2.5-7b-instruct-q3_k_m.gguf",
+  "hf_repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+  "quant": "Q3_K_M",
+  "sha256": "a96b16179dc6cc9afdf0cf7a96a80c199cbd00b9be207c3465be21cb721cca5e",
+  "note": "same file as the earlier Z790 run; not on this Mac yet, sha256 filled after download",
+  "hf_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f"
+ },
+ "llama31-8b": {
+  "name": "Llama-3.1-8B-Instruct",
+  "gguf": "Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+  "hf_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+  "quant": "Q5_K_M",
+  "sha256": "14e10feba0c82a55da198dcd69d137206ad22d116a809926d27fa5f2398c69c7",
+  "bytes": 5732992416
+ },
+ "qwen35-9b": {
+  "name": "Qwen3.5-9B",
+  "gguf": "Qwen_Qwen3.5-9B-Q4_K_M.gguf",
+  "hf_repo": "bartowski/Qwen_Qwen3.5-9B-GGUF",
+  "quant": "Q4_K_M",
+  "sha256": "d784ce9eda1a5a7b51e8f705a9e6310844bf4f173654d115823c775fdea56d43",
+  "bytes": 6169341984,
+  "chat_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "gemma4-e4b": {
+  "name": "Gemma-4-E4B-it",
+  "gguf": "gemma-4-E4B-it-Q8_0.gguf",
+  "hf_repo": "unsloth/gemma-4-E4B-it-GGUF",
+  "quant": "Q8_0",
+  "sha256": "f8854aa4480df62585a279e7ca0a881554fc18a41c59c4f62642d16a2ae47012",
+  "bytes": 8192953472
+ },
+ "gemma4-12b": {
+  "name": "Gemma-4-12B-it (QAT)",
+  "gguf": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "hf_repo": "unsloth/gemma-4-12B-it-qat-GGUF",
+  "quant": "UD-Q4_K_XL",
+  "sha256": "90fd44e29e0d7cffeb0fd00dc73cfdab9ed0b0e95306ecf7821ea634c940c370",
+  "bytes": 6716356800
+ },
+ "gemma4-31b": {
+  "name": "Gemma-4-31B-it (QAT)",
+  "gguf": "gemma-4-31B-it-qat-UD-Q4_K_XL.gguf",
+  "hf_repo": "unsloth/gemma-4-31B-it-qat-GGUF",
+  "quant": "UD-Q4_K_XL",
+  "hf_revision": "43cc1aeb31adf47ec06a854507ce552cd9862e6f",
+  "sha256": "00b5a7c497f0c8934033088c10a7fa9a4c015e46ee6d89e9c6890650ba5d0e71",
+  "bytes": 17287670048,
+  "note": "extension model (amendment, 9 Nov 2026): larger model of the Gemma-4 family, same quantisation recipe as gemma4-12b"
+ },
+ "qwen35-27b": {
+  "name": "Qwen3.5-27B",
+  "gguf": "Qwen_Qwen3.5-27B-Q4_K_M.gguf",
+  "hf_repo": "bartowski/Qwen_Qwen3.5-27B-GGUF",
+  "quant": "Q4_K_M",
+  "hf_revision": "d7b113c40283f4d99f4eb0ec20d126ad653cc736",
+  "sha256": "81657841d62f1821c748d0fea6c260b7d3508844fe4e9250253ef81c4e4d9edf",
+  "bytes": 17984872928,
+  "chat_kwargs": {
+   "enable_thinking": false
+  },
+  "note": "extension model (amendment, 9 Nov 2026): larger model of the Qwen3.5 family, same quantisation as qwen35-9b"
+ }
+}

@@ -1,0 +1,3 @@
+{
+ "neutral": "You are performing binary classification of a news title. Use the following dataset label definitions: DISINFORMATION: An item is labeled Likely Disinformation only when a verifiably false claim or manipulated element is present and that same element is used to persuade the reader. NOT_DISINFORMATION: Otherwise it is labeled Unlikely Disinformation (no verifiably false claim/manipulated element used to persuade). Return exactly one JSON object with one field named label. The value must be either DISINFORMATION or NOT_DISINFORMATION. Do not provide an explanation or additional text."
+}
