@@ -168,34 +168,34 @@
   "clips": 430,
   "runs": {
    "s1": {
-    "precision": 0.6538,
-    "recall": 0.5653,
-    "with_segments": 416
+    "precision": 0.6537,
+    "recall": 0.57,
+    "with_segments": 427
    },
    "s1_ts": {
-    "precision": 0.5698,
-    "recall": 0.8159,
-    "with_segments": 415
+    "precision": 0.567,
+    "recall": 0.8172,
+    "with_segments": 427
    },
    "s2": {
-    "precision": 0.6402,
-    "recall": 0.7248,
-    "with_segments": 418
+    "precision": 0.6393,
+    "recall": 0.7287,
+    "with_segments": 430
    },
    "s3": {
-    "precision": 0.6536,
-    "recall": 0.6807,
-    "with_segments": 418
+    "precision": 0.6533,
+    "recall": 0.6866,
+    "with_segments": 430
    },
    "s3v2": {
-    "precision": 0.6666,
-    "recall": 0.7755,
-    "with_segments": 418
+    "precision": 0.6638,
+    "recall": 0.7786,
+    "with_segments": 430
    },
    "s4": {
-    "precision": 0.634,
-    "recall": 0.7851,
-    "with_segments": 418
+    "precision": 0.6316,
+    "recall": 0.7877,
+    "with_segments": 430
    }
   }
  },
