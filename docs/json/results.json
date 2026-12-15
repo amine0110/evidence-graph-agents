@@ -9,7 +9,7 @@
     0.9777
    ],
    "auc": 0.9967,
-   "grounding_precision": 0.6454
+   "grounding_precision": 0.6449
   },
   {
    "key": "s1_ts",
@@ -20,7 +20,7 @@
     0.9767
    ],
    "auc": 0.9969,
-   "grounding_precision": 0.5514
+   "grounding_precision": 0.5492
   },
   {
    "key": "s2",
@@ -31,7 +31,7 @@
     0.9462
    ],
    "auc": 0.9407,
-   "grounding_precision": 0.6366
+   "grounding_precision": 0.6355
   },
   {
    "key": "s3",
@@ -42,7 +42,7 @@
     0.9504
    ],
    "auc": 0.9511,
-   "grounding_precision": 0.6516
+   "grounding_precision": 0.6513
   },
   {
    "key": "s3v2",
@@ -53,7 +53,7 @@
     0.9407
    ],
    "auc": 0.9601,
-   "grounding_precision": 0.6577
+   "grounding_precision": 0.6553
   },
   {
    "key": "s4",
@@ -64,7 +64,7 @@
     0.9778
    ],
    "auc": 0.9917,
-   "grounding_precision": 0.6272
+   "grounding_precision": 0.6243
   }
  ],
  "robustness": [

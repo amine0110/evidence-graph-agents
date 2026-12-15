@@ -47,9 +47,11 @@ def load_truth(graphs_root, annotations, precheck):
     for line in open(annotations):
         parts = line.split()
         if parts:
+            # 14 entries of annotations.txt keep the ".mp4" extension; drop it so they match
+            name = parts[0][:-4] if parts[0].endswith(".mp4") else parts[0]
             nums = list(map(int, parts[1:]))
-            frames[parts[0]] = [(a / FPS, b / FPS) for a, b in zip(nums[::2], nums[1::2])]
-            raw[parts[0]] = list(zip(nums[::2], nums[1::2]))
+            frames[name] = [(a / FPS, b / FPS) for a, b in zip(nums[::2], nums[1::2])]
+            raw[name] = list(zip(nums[::2], nums[1::2]))
     sound, duration = {}, {}
     if precheck:
         for r in csv.DictReader(open(precheck)):
