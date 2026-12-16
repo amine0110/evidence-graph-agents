@@ -36,6 +36,7 @@ official XD-Violence page.
 | `experiments/c3_agents/` | perception agents, edge builder, the four systems, evaluation (see its README) |
 | `experiments/c3_agents/frozen/` | evaluation set hash, development set, final scores, cost per clip, graph statistics |
 | `experiments/c1_relation/`, `experiments/c2_reasoning/` | placeholders for later work |
+| `experiments/framework_video_a/` | multi-class violence from caption neighbours (design in `DESIGN.md`, results in `results/`) |
 | `tests/` | unit tests |
 | `docs/` | project page (GitHub Pages) and the script that builds its data from `frozen/` |
 
