@@ -37,6 +37,7 @@ official XD-Violence page.
 | `experiments/c3_agents/frozen/` | evaluation set hash, development set, final scores, cost per clip, graph statistics |
 | `experiments/c1_relation/`, `experiments/c2_reasoning/` | placeholders for later work |
 | `experiments/framework_video_a/` | multi-class violence from caption neighbours (design in `DESIGN.md`, results in `results/`) |
+| `experiments/framework_news/` | news use case: fake, new or normal against a past-only archive, recycled stories, trends |
 | `tests/` | unit tests |
 | `docs/` | project page (GitHub Pages) and the script that builds its data from `frozen/` |
 
