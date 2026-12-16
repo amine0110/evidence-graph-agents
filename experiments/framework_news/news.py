@@ -172,6 +172,9 @@ def main():
                      "recycled": bool(nb_sim[n][0] >= s_rec and gap > GAP_DAYS), "day": S.loc[n, "d"],
                      "T1": t1, "T2": t2})
     R = pd.DataFrame(rows).set_index("node")
+    items_out = Path.home() / "data/news/items.csv"  # per-item scores for the decision step (labels: Mac only)
+    items_out.parent.mkdir(parents=True, exist_ok=True)
+    R.to_csv(items_out)
     res["chosen"]["T_eval_end"] = [round(float(R.T1.iloc[-1]), 4), round(float(R.T2.iloc[-1]), 4)]
     y, comp = R.yi.to_numpy(), R.component.to_numpy()
 

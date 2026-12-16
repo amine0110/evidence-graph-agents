@@ -1,0 +1,141 @@
+{
+ "alpha": 0.1,
+ "target_coverage_abstain": 0.8,
+ "video": {
+  "cutoffs": {
+   "0": {
+    "qhat": 0.6109,
+    "entropy_threshold": 0.7899
+   },
+   "1": {
+    "qhat": 0.5997,
+    "entropy_threshold": 0.7703
+   },
+   "2": {
+    "qhat": 0.5925,
+    "entropy_threshold": 0.7821
+   },
+   "3": {
+    "qhat": 0.578,
+    "entropy_threshold": 0.7469
+   },
+   "4": {
+    "qhat": 0.6137,
+    "entropy_threshold": 0.7831
+   }
+  },
+  "options": {
+   "items": 24808,
+   "coverage": 0.8993,
+   "mean_set_size": 1.016,
+   "single": 0.9526,
+   "several": 0.0317,
+   "dont_know": 0.0157,
+   "coverage_by_class": {
+    "normal": 0.9606,
+    "B1": 0.5673,
+    "B2": 0.1777,
+    "B4": 0.9218,
+    "B5": 0.1731,
+    "B6": 0.1903,
+    "G": 0.623
+   },
+   "coverage_ci": [
+    0.8841,
+    0.9122
+   ]
+  },
+  "abstain": {
+   "realised_coverage": 0.7994,
+   "error_full": 0.1068,
+   "error_answered": 0.0529,
+   "diff": -0.0539,
+   "ci": [
+    -0.063,
+    -0.0457
+   ],
+   "aurc": {
+    "entropy": 0.0252,
+    "D": 0.0849
+   }
+  },
+  "summary": {
+   "clips": 799,
+   "spearman_share": 0.7552,
+   "ci": [
+    0.7173,
+    0.7903
+   ],
+   "peak_inside_annotated_share": 0.8277,
+   "violent_clips": 499,
+   "clip_auroc_peak": 0.9473,
+   "clip_auroc_share": 0.8101
+  }
+ },
+ "news": {
+  "scored_items": 2032,
+  "warmup_items": 507,
+  "options": {
+   "items": 2032,
+   "coverage": 0.9031,
+   "mean_set_size": 1.5089,
+   "single": 0.4911,
+   "several": 0.0,
+   "dont_know": 0.5089,
+   "coverage_by_class": {
+    "not_fake": 0.6939,
+    "fake": 0.9986
+   },
+   "coverage_ci": [
+    0.8903,
+    0.9153
+   ]
+  },
+  "abstain": {
+   "realised_coverage": 0.7318,
+   "error_full": 0.2854,
+   "error_answered": 0.2508,
+   "diff": -0.0346,
+   "ci": [
+    -0.0476,
+    -0.0214
+   ],
+   "aurc": {
+    "entropy": 0.1992,
+    "D": 0.2314
+   }
+  }
+ },
+ "hypotheses": {
+  "HD1": {
+   "video": 0.8993,
+   "news": 0.9031,
+   "passes": true
+  },
+  "HD2": {
+   "video": [
+    -0.0539,
+    [
+     -0.063,
+     -0.0457
+    ]
+   ],
+   "news": [
+    -0.0346,
+    [
+     -0.0476,
+     -0.0214
+    ]
+   ],
+   "passes": true
+  },
+  "HD3": {
+   "spearman": 0.7552,
+   "ci": [
+    0.7173,
+    0.7903
+   ],
+   "passes": true
+  }
+ }
+}
