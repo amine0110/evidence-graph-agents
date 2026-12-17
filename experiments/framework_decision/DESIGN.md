@@ -29,6 +29,14 @@ fixed cut-offs.
     stream is the warm-up and is not scored.
 - Two-label video segments count as covered if the set contains either label.
 
+## Class-by-class sets (added 2026-12-17, before any result)
+
+Marginal 90% coverage can hide rare classes. Class-conditional (Mondrian) sets: for each class c the
+cut-off is the conformal quantile of 1 - P(c) over calibration items whose true labels include c;
+c enters the set if 1 - P(c) is at most that cut-off. Same calibration splits. HD4: every class
+reaches coverage of at least 0.88 in both domains; the cost is reported as set size and the share
+of "I don't know" against the marginal sets.
+
 ## "I don't know" at a chosen coverage
 
 - Selective prediction: the system answers on the share c of items it is surest about and abstains

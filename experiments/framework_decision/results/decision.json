@@ -45,6 +45,27 @@
     0.9122
    ]
   },
+  "options_by_class": {
+   "items": 24808,
+   "coverage": 0.9033,
+   "mean_set_size": 2.3484,
+   "single": 0.0057,
+   "several": 0.9943,
+   "dont_know": 0.0,
+   "coverage_by_class": {
+    "normal": 0.8997,
+    "B1": 0.9312,
+    "B2": 0.9453,
+    "B4": 0.8918,
+    "B5": 1.0,
+    "B6": 0.9136,
+    "G": 0.9735
+   },
+   "coverage_ci": [
+    0.8883,
+    0.9159
+   ]
+  },
   "abstain": {
    "realised_coverage": 0.7994,
    "error_full": 0.1068,
@@ -91,6 +112,22 @@
     0.9153
    ]
   },
+  "options_by_class": {
+   "items": 2032,
+   "coverage": 0.8952,
+   "mean_set_size": 1.6919,
+   "single": 0.3081,
+   "several": 0.0,
+   "dont_know": 0.6919,
+   "coverage_by_class": {
+    "not_fake": 0.956,
+    "fake": 0.8674
+   },
+   "coverage_ci": [
+    0.8815,
+    0.9091
+   ]
+  },
   "abstain": {
    "realised_coverage": 0.7318,
    "error_full": 0.2854,
@@ -128,6 +165,11 @@
     ]
    ],
    "passes": true
+  },
+  "HD4": {
+   "video_min_class": 0.8918,
+   "news_min_class": 0.8674,
+   "passes": false
   },
   "HD3": {
    "spearman": 0.7552,

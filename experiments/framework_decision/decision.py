@@ -87,6 +87,14 @@ def video(d, data, rng_seed=2026, B=2000):
     pred = P.argmax(1)
     err = (Y[np.arange(len(Y)), pred] == 0).astype(float)
     res = {"cutoffs": cut, "options": set_stats(sets, covered, Y)}
+    msets = np.zeros_like(sets)  # class-conditional (Mondrian) sets
+    for f in range(5):
+        h, o = fold == f, fold != f
+        for c in range(len(CLASSES)):
+            cal = o & (Y[:, c] > 0)
+            msets[h, c] = (1 - P[h, c]) <= qhat(1 - P[cal, c])
+    mcov = (msets & (Y > 0)).any(1)
+    res["options_by_class"] = set_stats(msets, mcov, Y)
 
     # abstention, bootstrap over clips
     by = defaultdict(list)
@@ -94,13 +102,15 @@ def video(d, data, rng_seed=2026, B=2000):
         by[c].append(n)
     keys = list(by)
     rng = np.random.default_rng(rng_seed)
-    diffs, covs = [], []
+    diffs, covs, mcovs = [], [], []
     for _ in range(B):
         pick = np.concatenate([by[keys[i]] for i in rng.integers(0, len(keys), len(keys))])
         a = answer[pick]
         diffs.append(err[pick][a].mean() - err[pick].mean())
         covs.append(covered[pick].mean())
+        mcovs.append(mcov[pick].mean())
     res["options"]["coverage_ci"] = ci(covs)
+    res["options_by_class"]["coverage_ci"] = ci(mcovs)
     rc = {}
     for name, v in (("entropy", ent), ("D", sc["D"])):
         o = np.argsort(v)
@@ -170,12 +180,16 @@ def news(items, B=2000):
     start_day = days[n_warm]
     scored = days >= start_day
     sets = np.zeros((len(rows), 2), bool)
+    msets = np.zeros((len(rows), 2), bool)
     answer = np.zeros(len(rows), bool)
     for d in sorted(set(days[scored])):
         h = days == d
         past = days < d
         q = qhat(nonconf[past])
         sets[h] = (1 - P[h]) <= q
+        for c in (0, 1):
+            cal = past & (y == c)
+            msets[h, c] = (1 - P[h, c]) <= qhat(1 - P[cal, c])
         answer[h] = ent[h] <= np.quantile(ent[past], COVER)
     s = scored
     Y = np.stack([1 - y, y], 1)
@@ -186,14 +200,20 @@ def news(items, B=2000):
            "options": set_stats(sets[s], covered[s])}
     res["options"]["coverage_by_class"] = {"not_fake": round(float(covered[s & (y == 0)].mean()), 4),
                                            "fake": round(float(covered[s & (y == 1)].mean()), 4)}
-    diffs, covs = [], []
+    mcov = msets[np.arange(len(y)), y]
+    res["options_by_class"] = set_stats(msets[s], mcov[s])
+    res["options_by_class"]["coverage_by_class"] = {"not_fake": round(float(mcov[s & (y == 0)].mean()), 4),
+                                                    "fake": round(float(mcov[s & (y == 1)].mean()), 4)}
+    diffs, covs, mcovs = [], [], []
     for w in ClusterBoot(comp[s]).weights():
         a = answer[s]
         e = err[s]
         covs.append(np.average(covered[s], weights=w))
+        mcovs.append(np.average(mcov[s], weights=w))
         if w[a].sum() > 0:
             diffs.append(np.average(e[a], weights=w[a]) - np.average(e, weights=w))
     res["options"]["coverage_ci"] = ci(covs)
+    res["options_by_class"]["coverage_ci"] = ci(mcovs)
     rc = {}
     for name, v in (("entropy", ent[s]), ("D", D[s])):
         o = np.argsort(v)
@@ -222,6 +242,10 @@ def main():
                 "passes": all(abs(x - (1 - ALPHA)) <= 0.02 for x in (v["options"]["coverage"], n["options"]["coverage"]))},
         "HD2": {"video": [v["abstain"]["diff"], v["abstain"]["ci"]], "news": [n["abstain"]["diff"], n["abstain"]["ci"]],
                 "passes": v["abstain"]["ci"][1] < 0 and n["abstain"]["ci"][1] < 0},
+        "HD4": {"video_min_class": min(v["options_by_class"]["coverage_by_class"].values()),
+                "news_min_class": min(n["options_by_class"]["coverage_by_class"].values()),
+                "passes": min(list(v["options_by_class"]["coverage_by_class"].values())
+                              + list(n["options_by_class"]["coverage_by_class"].values())) >= 0.88},
         "HD3": {"spearman": v["summary"]["spearman_share"], "ci": v["summary"]["ci"],
                 "passes": v["summary"]["ci"][0] > 0.5},
     }
